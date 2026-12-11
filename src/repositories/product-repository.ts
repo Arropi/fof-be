@@ -5,6 +5,7 @@ import {
   product_detail,
   product_sizing,
 } from "../db/schema.js";
+import { resolveR2PublicUrl, resolveR2PublicUrls } from "../utils/r2-url.js";
 
 export interface ProductSizingInput {
   size: string;
@@ -74,8 +75,10 @@ export async function findAllProductsSummary(): Promise<ProductSummaryRecord[]> 
     id: row.id,
     name: row.name,
     price: row.price,
-    thumbnail_url: row.thumbnail_url ?? "",
-    image_url: Array.isArray(row.image_url) ? row.image_url : [],
+    thumbnail_url: resolveR2PublicUrl(row.thumbnail_url ?? ""),
+    image_url: Array.isArray(row.image_url)
+      ? resolveR2PublicUrls(row.image_url)
+      : [],
   }));
 }
 
@@ -113,8 +116,10 @@ export async function findProductById(
     price: prod.price,
     shirts: Boolean(prod.shirts),
     long_sleeve: Boolean(prod.long_sleeve),
-    thumbnail_url: detail?.thumbnail_url ?? "",
-    image_url: Array.isArray(detail?.image_url) ? detail.image_url : [],
+    thumbnail_url: resolveR2PublicUrl(detail?.thumbnail_url ?? ""),
+    image_url: Array.isArray(detail?.image_url)
+      ? resolveR2PublicUrls(detail.image_url)
+      : [],
     sizings,
   };
 }

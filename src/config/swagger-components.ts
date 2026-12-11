@@ -498,6 +498,178 @@ export const swaggerComponents = {
           },
         },
       },
+      CheckoutInput: {
+        type: "object",
+        properties: {
+          cart_ids: {
+            type: "array",
+            items: {
+              type: "integer",
+            },
+            description:
+              "Optional list of cart item IDs to checkout. Omit to checkout all cart items.",
+            example: [1, 2],
+          },
+          notes: {
+            type: "string",
+            example: "Tolong cetak nama kapital semua",
+          },
+          item_notes: {
+            type: "object",
+            additionalProperties: {
+              type: "string",
+            },
+            description: "Optional per-cart-item notes keyed by cart_id",
+          },
+        },
+      },
+      AdminUpdateOrderStatusInput: {
+        type: "object",
+        required: ["status"],
+        properties: {
+          status: {
+            type: "string",
+            enum: [
+              "waiting_payment",
+              "waiting_verification",
+              "accepted",
+              "ready_for_pickup",
+              "completed",
+              "rejected",
+              "cancelled",
+            ],
+            example: "accepted",
+          },
+          reject_reason: {
+            type: "string",
+            description: "Required when status is rejected",
+            example: "Bukti transfer buram / nominal tidak sesuai",
+          },
+        },
+      },
+      OrderItem: {
+        type: "object",
+        properties: {
+          id: { type: "integer", example: 1 },
+          order_id: { type: "integer", example: 1 },
+          product_id: { type: "integer", example: 1 },
+          product_name: {
+            type: "string",
+            example: "Jersey Home Contingen 2026",
+          },
+          product_price: { type: "number", example: 175000 },
+          thumbnail_url: {
+            type: "string",
+            example: "https://cdn.example.com/jerseys/home-thumb.webp",
+          },
+          long_sleeve: { type: "boolean", example: true },
+          include_shirt: { type: "boolean", example: false },
+          jersey_size: { type: "string", example: "XXL" },
+          jersey_name: { type: "string", example: "BUDI" },
+          jersey_number: { type: "integer", example: 10 },
+          notes: { type: "string", nullable: true },
+          quantity: { type: "integer", example: 2 },
+          size_additional_price: { type: "number", example: 5000 },
+          unit_price: { type: "number", example: 180000 },
+          subtotal: { type: "number", example: 360000 },
+        },
+      },
+      OrderLog: {
+        type: "object",
+        properties: {
+          id: { type: "integer", example: 1 },
+          order_id: { type: "integer", example: 1 },
+          created_by: {
+            type: "string",
+            enum: ["user", "admin", "system"],
+            example: "user",
+          },
+          status: {
+            type: "string",
+            enum: [
+              "waiting_payment",
+              "waiting_verification",
+              "accepted",
+              "ready_for_pickup",
+              "completed",
+              "rejected",
+              "cancelled",
+            ],
+            example: "waiting_payment",
+          },
+          created_at: { type: "string", format: "date-time" },
+        },
+      },
+      Order: {
+        type: "object",
+        properties: {
+          id: { type: "integer", example: 1 },
+          user_id: { type: "integer", example: 2 },
+          redeem_code: { type: "string", example: "ISIP-7K4M-9P2X" },
+          status: {
+            type: "string",
+            enum: [
+              "waiting_payment",
+              "waiting_verification",
+              "accepted",
+              "ready_for_pickup",
+              "completed",
+              "rejected",
+              "cancelled",
+            ],
+            example: "waiting_payment",
+          },
+          total_price: { type: "number", example: 360000 },
+          evidence_link: { type: "string", nullable: true },
+          reject_reason: { type: "string", nullable: true },
+          created_at: { type: "string", format: "date-time" },
+          updated_at: { type: "string", format: "date-time" },
+          items: {
+            type: "array",
+            items: { $ref: "#/components/schemas/OrderItem" },
+          },
+          logs: {
+            type: "array",
+            items: { $ref: "#/components/schemas/OrderLog" },
+          },
+        },
+      },
+      Pagination: {
+        type: "object",
+        properties: {
+          page: { type: "integer", example: 1 },
+          limit: { type: "integer", example: 10 },
+          total_items: { type: "integer", example: 42 },
+          total_pages: { type: "integer", example: 5 },
+          has_next_page: { type: "boolean", example: true },
+          has_prev_page: { type: "boolean", example: false },
+        },
+      },
+      Sponsor: {
+        type: "object",
+        properties: {
+          id: { type: "integer", example: 1 },
+          name: { type: "string", example: "Sponsor Utama" },
+          url_image: {
+            type: "string",
+            nullable: true,
+            example: "https://cdn.example.com/sponsors/main.webp",
+          },
+        },
+      },
+      SponsorInput: {
+        type: "object",
+        required: ["name"],
+        properties: {
+          name: { type: "string", example: "Sponsor Utama" },
+          url_image: {
+            type: "string",
+            nullable: true,
+            description: "Optional Cloudflare R2 / public image URL",
+            example: "https://cdn.example.com/sponsors/main.webp",
+          },
+        },
+      },
     },
     responses: {
       BadRequest: {

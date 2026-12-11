@@ -6,6 +6,7 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
+import { generateRedeemCode } from "../utils/redeem-code.js";
 
 export const USER_ROLE_VALUES = ["user", "admin"] as const;
 export type UserRole = (typeof USER_ROLE_VALUES)[number];
@@ -244,7 +245,7 @@ export const order = sqliteTable(
     redeem_code: text("redeem_code")
       .notNull()
       .unique()
-      .$defaultFn(() => "ORDR-" + crypto.randomUUID().split("-")[0]),
+      .$defaultFn(() => generateRedeemCode()),
     reject_reason: text("reject_reason"),
   },
   (table) => [
@@ -309,7 +310,7 @@ export const log_product = sqliteTable(
 export const sponsor = sqliteTable("sponsor", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
-  url_image: text("url_image").notNull(),
+  url_image: text("url_image"),
 });
 
 /**

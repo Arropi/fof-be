@@ -8,17 +8,22 @@ import { FRONTEND_BASE_URL, PORT } from "./config/env.js";
 import { connectRedis, isRedisConnected } from "./config/redis.js";
 import { specs, swaggerUi } from "./config/swagger.js";
 import { errorMiddleware } from "./middleware/error-middleware.js";
+import adminOrderRoutes from "./routes/admin-order-route.js";
 import authRoutes from "./routes/auth-route.js";
 import cartRoutes from "./routes/cart-route.js";
+import orderRoutes from "./routes/order-route.js";
 import productRoutes from "./routes/product-route.js";
 import profileRoutes from "./routes/profile-route.js";
+import sponsorRoutes from "./routes/sponsor-route.js";
 
 export const app = express();
+app.set("trust proxy", 1);
 
 const allowedOrigins = Array.from(
   new Set(
     [
       FRONTEND_BASE_URL,
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
       "http://localhost:3000",
       "http://localhost:5173",
     ].filter(Boolean),
@@ -40,6 +45,25 @@ app.use(cookieParser());
 app.all("/auth/callback/*splat", toNodeHandler(auth));
 
 app.use(express.json());
+
+// Lazy one-time initialization for serverless runtimes (e.g. Vercel)
+let initPromise: Promise<void> | null = null;
+function ensureInitialized(): Promise<void> {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      await connectRedis();
+    })().catch((error) => {
+      initPromise = null;
+      throw error;
+    });
+  }
+  return initPromise;
+}
+
+app.use((_req, _res, next) => {
+  ensureInitialized().then(() => next()).catch(next);
+});
 
 // Health check
 app.get("/", (_req, res) => {
@@ -65,12 +89,20 @@ app.use("/cart", cartRoutes);
 // Profile routes (only GET & PATCH)
 app.use("/profile", profileRoutes);
 
+// Order routes (user checkout, payment proof upload, cancel)
+app.use("/orders", orderRoutes);
+
+// Admin Order routes (role === "admin")
+app.use("/admin/orders", adminOrderRoutes);
+
+// Sponsor routes
+app.use("/sponsors", sponsorRoutes);
+
 // Global error middleware
 app.use(errorMiddleware);
 
 async function startServer(): Promise<void> {
-  await connectDB();
-  await connectRedis();
+  await ensureInitialized();
 
   app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
@@ -79,5 +111,10 @@ async function startServer(): Promise<void> {
 }
 
 if (import.meta.main) {
-  void startServer();
+  startServer().catch((error) => {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  });
 }
+
+export default app;

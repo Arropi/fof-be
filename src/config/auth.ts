@@ -20,6 +20,7 @@ const trustedOrigins = Array.from(
   new Set([
     FRONTEND_BASE_URL,
     BASE_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
     "http://localhost:3000",
     "http://localhost:5173",
   ].filter(Boolean)),

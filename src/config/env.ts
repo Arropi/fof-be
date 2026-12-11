@@ -27,6 +27,18 @@ export const env = {
   REDIS_HOST: process.env.REDIS_HOST || "",
   REDIS_PORT: Number(process.env.REDIS_PORT || 6379),
   REDIS_TLS: process.env.REDIS_TLS === "true",
+
+  R2_TOKEN: process.env.R2_TOKEN || "",
+  R2_ACCOUNT_ID: process.env.R2_ACCOUNT_ID || "",
+  R2_ENDPOINT: process.env.R2_ENDPOINT || "",
+  R2_BUCKET_NAME: process.env.R2_BUCKET_NAME || "",
+  R2_PUBLIC_URL: (
+    process.env.R2_PUBLIC_URL ||
+    process.env.R2_PUBLIC_BUCKET_DEV ||
+    ""
+  ).replace(/\/+$/, ""),
+  R2_ID_ACCESS_KEY: process.env.R2_ACCESS_KEY_ID || "",
+  R2_SECRET_ACCES_KEY: process.env.R2_SECRET_ACCESS_KEY || "",
 } as const;
 
 export const {
@@ -45,4 +57,11 @@ export const {
   REDIS_HOST,
   REDIS_PORT,
   REDIS_TLS,
+  R2_TOKEN,
+  R2_ACCOUNT_ID,
+  R2_ENDPOINT,
+  R2_BUCKET_NAME,
+  R2_PUBLIC_URL,
+  R2_ID_ACCESS_KEY,
+  R2_SECRET_ACCES_KEY,
 } = env;

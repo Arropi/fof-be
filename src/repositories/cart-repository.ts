@@ -6,6 +6,7 @@ import {
   product_detail,
   product_sizing,
 } from "../db/schema.js";
+import { resolveR2PublicUrl } from "../utils/r2-url.js";
 
 export interface CartItemInput {
   product_id: number;
@@ -91,7 +92,7 @@ async function hydrateCartRows(
       product_id: row.product_id,
       product_name: row.product_name,
       product_price: row.product_price,
-      thumbnail_url: row.thumbnail_url ?? "",
+      thumbnail_url: resolveR2PublicUrl(row.thumbnail_url ?? ""),
       long_sleeve: Boolean(row.long_sleeve),
       include_shirt: Boolean(row.include_shirt),
       jersey_size: row.jersey_size,

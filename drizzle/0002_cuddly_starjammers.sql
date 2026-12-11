@@ -1,0 +1,1 @@
+ALTER TABLE `order` ADD `total_price` real NOT NULL;

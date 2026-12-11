@@ -20,6 +20,6 @@ export async function connectDB(): Promise<void> {
     console.log("Connected to Turso database");
   } catch (error) {
     console.error("Error connecting to Turso database:", error);
-    process.exit(1);
+    throw error;
   }
 }
