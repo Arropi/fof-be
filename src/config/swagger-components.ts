@@ -124,6 +124,380 @@ export const swaggerComponents = {
           },
         },
       },
+      ProductSizing: {
+        type: "object",
+        properties: {
+          id: {
+            type: "integer",
+            example: 1,
+          },
+          size: {
+            type: "string",
+            example: "XL",
+          },
+          additional_price: {
+            type: "number",
+            nullable: true,
+            example: 5000,
+          },
+        },
+      },
+      ProductSummary: {
+        type: "object",
+        properties: {
+          id: {
+            type: "integer",
+            example: 1,
+          },
+          name: {
+            type: "string",
+            example: "Jersey Home Contingen 2026",
+          },
+          price: {
+            type: "number",
+            example: 175000,
+          },
+          thumbnail_url: {
+            type: "string",
+            example: "https://cdn.example.com/jerseys/home-thumb.webp",
+          },
+          image_url: {
+            type: "array",
+            items: {
+              type: "string",
+            },
+            example: [
+              "https://cdn.example.com/jerseys/home-front.webp",
+              "https://cdn.example.com/jerseys/home-back.webp",
+            ],
+          },
+        },
+      },
+      ProductDetail: {
+        type: "object",
+        properties: {
+          id: {
+            type: "integer",
+            example: 1,
+          },
+          name: {
+            type: "string",
+            example: "Jersey Home Contingen 2026",
+          },
+          description: {
+            type: "string",
+            example: "Jersey resmi kontingen berbahan dry-fit premium.",
+          },
+          price: {
+            type: "number",
+            example: 175000,
+          },
+          shirts: {
+            type: "boolean",
+            example: true,
+          },
+          long_sleeve: {
+            type: "boolean",
+            example: true,
+          },
+          thumbnail_url: {
+            type: "string",
+            example: "https://cdn.example.com/jerseys/home-thumb.webp",
+          },
+          image_url: {
+            type: "array",
+            items: {
+              type: "string",
+            },
+            example: [
+              "https://cdn.example.com/jerseys/home-front.webp",
+              "https://cdn.example.com/jerseys/home-back.webp",
+            ],
+          },
+          sizings: {
+            type: "array",
+            items: {
+              $ref: "#/components/schemas/ProductSizing",
+            },
+          },
+        },
+      },
+      ProductCreateInput: {
+        type: "object",
+        required: [
+          "name",
+          "description",
+          "price",
+          "thumbnail_url",
+          "image_url",
+        ],
+        properties: {
+          name: {
+            type: "string",
+            example: "Jersey Home Contingen 2026",
+          },
+          description: {
+            type: "string",
+            example: "Jersey resmi kontingen berbahan dry-fit premium.",
+          },
+          price: {
+            type: "number",
+            example: 175000,
+          },
+          shirts: {
+            type: "boolean",
+            example: true,
+          },
+          long_sleeve: {
+            type: "boolean",
+            example: true,
+          },
+          thumbnail_url: {
+            type: "string",
+            example: "https://cdn.example.com/jerseys/home-thumb.webp",
+          },
+          image_url: {
+            type: "array",
+            items: {
+              type: "string",
+            },
+            example: [
+              "https://cdn.example.com/jerseys/home-front.webp",
+              "https://cdn.example.com/jerseys/home-back.webp",
+            ],
+          },
+          sizings: {
+            type: "array",
+            items: {
+              type: "object",
+              required: ["size"],
+              properties: {
+                size: {
+                  type: "string",
+                  example: "XXL",
+                },
+                additional_price: {
+                  type: "number",
+                  nullable: true,
+                  example: 5000,
+                },
+              },
+            },
+          },
+        },
+      },
+      ProductPatchInput: {
+        type: "object",
+        properties: {
+          name: {
+            type: "string",
+          },
+          description: {
+            type: "string",
+          },
+          price: {
+            type: "number",
+          },
+          shirts: {
+            type: "boolean",
+          },
+          long_sleeve: {
+            type: "boolean",
+          },
+          thumbnail_url: {
+            type: "string",
+          },
+          image_url: {
+            type: "array",
+            items: {
+              type: "string",
+            },
+          },
+          sizings: {
+            type: "array",
+            items: {
+              type: "object",
+              required: ["size"],
+              properties: {
+                size: {
+                  type: "string",
+                },
+                additional_price: {
+                  type: "number",
+                  nullable: true,
+                },
+              },
+            },
+          },
+        },
+      },
+      CartItem: {
+        type: "object",
+        properties: {
+          id: {
+            type: "integer",
+            example: 1,
+          },
+          user_id: {
+            type: "integer",
+            example: 2,
+          },
+          product_id: {
+            type: "integer",
+            example: 1,
+          },
+          product_name: {
+            type: "string",
+            example: "Jersey Home Contingen 2026",
+          },
+          product_price: {
+            type: "number",
+            example: 175000,
+          },
+          thumbnail_url: {
+            type: "string",
+            example: "https://cdn.example.com/jerseys/home-thumb.webp",
+          },
+          long_sleeve: {
+            type: "boolean",
+            example: true,
+          },
+          include_shirt: {
+            type: "boolean",
+            example: false,
+          },
+          jersey_size: {
+            type: "string",
+            example: "XXL",
+          },
+          jersey_name: {
+            type: "string",
+            example: "BUDI",
+          },
+          jersey_number: {
+            type: "integer",
+            example: 10,
+          },
+          quantity: {
+            type: "integer",
+            example: 2,
+          },
+          size_additional_price: {
+            type: "number",
+            example: 5000,
+          },
+          unit_price: {
+            type: "number",
+            example: 180000,
+          },
+          subtotal: {
+            type: "number",
+            example: 360000,
+          },
+        },
+      },
+      CartItemInput: {
+        type: "object",
+        required: [
+          "product_id",
+          "jersey_size",
+          "jersey_name",
+          "jersey_number",
+        ],
+        properties: {
+          product_id: {
+            type: "integer",
+            example: 1,
+          },
+          long_sleeve: {
+            type: "boolean",
+            default: false,
+            example: true,
+          },
+          include_shirt: {
+            type: "boolean",
+            default: false,
+            example: false,
+          },
+          jersey_size: {
+            type: "string",
+            example: "XXL",
+          },
+          jersey_name: {
+            type: "string",
+            example: "BUDI",
+          },
+          jersey_number: {
+            type: "integer",
+            example: 10,
+          },
+          quantity: {
+            type: "integer",
+            default: 1,
+            example: 2,
+          },
+        },
+      },
+      CartItemPatchInput: {
+        type: "object",
+        properties: {
+          product_id: {
+            type: "integer",
+          },
+          long_sleeve: {
+            type: "boolean",
+          },
+          include_shirt: {
+            type: "boolean",
+          },
+          jersey_size: {
+            type: "string",
+          },
+          jersey_name: {
+            type: "string",
+          },
+          jersey_number: {
+            type: "integer",
+          },
+          quantity: {
+            type: "integer",
+          },
+        },
+      },
+      ProfilePatchInput: {
+        type: "object",
+        properties: {
+          full_name: {
+            type: "string",
+            example: "Budi Santoso",
+          },
+          phone_number: {
+            type: "string",
+            example: "081234567890",
+          },
+        },
+      },
+      ProfileSetPasswordInput: {
+        type: "object",
+        required: ["new_password"],
+        properties: {
+          current_password: {
+            type: "string",
+            description:
+              "Required when the user already has a password; validated against the previous password",
+            example: "oldpassword123",
+          },
+          new_password: {
+            type: "string",
+            minLength: 8,
+            example: "newpassword123",
+          },
+          confirm_password: {
+            type: "string",
+            example: "newpassword123",
+          },
+        },
+      },
     },
     responses: {
       BadRequest: {
@@ -148,6 +522,16 @@ export const swaggerComponents = {
       },
       Forbidden: {
         description: "Forbidden - Insufficient permissions",
+        content: {
+          "application/json": {
+            schema: {
+              $ref: "#/components/schemas/Error",
+            },
+          },
+        },
+      },
+      NotFound: {
+        description: "Not found - Resource does not exist",
         content: {
           "application/json": {
             schema: {

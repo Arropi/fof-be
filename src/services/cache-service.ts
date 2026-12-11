@@ -4,6 +4,7 @@ export const CACHE_TTL = {
   SHORT: 60, // 1 minute
   MEDIUM: 300, // 5 minutes
   LONG: 1800, // 30 minutes
+  VERY_LONG: 3600, // 1 hour (for rarely updated resources like products)
   SESSION: 60 * 60 * 24 * 7, // 7 days
 } as const;
 

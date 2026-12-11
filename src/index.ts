@@ -9,6 +9,9 @@ import { connectRedis, isRedisConnected } from "./config/redis.js";
 import { specs, swaggerUi } from "./config/swagger.js";
 import { errorMiddleware } from "./middleware/error-middleware.js";
 import authRoutes from "./routes/auth-route.js";
+import cartRoutes from "./routes/cart-route.js";
+import productRoutes from "./routes/product-route.js";
+import profileRoutes from "./routes/profile-route.js";
 
 export const app = express();
 
@@ -50,8 +53,17 @@ app.get("/", (_req, res) => {
 // Swagger API Documentation
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
 
-// Authentication routes (no /api prefix)
+// Authentication routes 
 app.use("/auth", authRoutes);
+
+// Product routes
+app.use("/products", productRoutes);
+
+// Cart routes
+app.use("/cart", cartRoutes);
+
+// Profile routes (only GET & PATCH)
+app.use("/profile", profileRoutes);
 
 // Global error middleware
 app.use(errorMiddleware);

@@ -151,6 +151,7 @@ export const product = sqliteTable("product", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   description: text("description").notNull(),
+  price: real("price").notNull(),
   shirts: integer("shirts", { mode: "boolean" }).notNull().default(false),
   long_sleeve: integer("long_sleeve", { mode: "boolean" })
     .notNull()
@@ -238,11 +239,12 @@ export const order = sqliteTable(
     status: text("status", { enum: ORDER_STATUS_VALUES })
       .notNull()
       .default("waiting_payment"),
+    total_price: real("total_price").notNull(),
     evidence_link: text("evidence_link"),
     redeem_code: text("redeem_code")
       .notNull()
       .unique()
-      .$defaultFn(() => crypto.randomUUID()),
+      .$defaultFn(() => "ORDR-" + crypto.randomUUID().split("-")[0]),
     reject_reason: text("reject_reason"),
   },
   (table) => [

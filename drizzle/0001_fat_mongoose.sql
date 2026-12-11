@@ -1,0 +1,1 @@
+ALTER TABLE `product` ADD `price` real NOT NULL;

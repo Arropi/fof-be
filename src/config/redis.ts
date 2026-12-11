@@ -23,11 +23,12 @@ export function getRedisClient(): RedisClientType | null {
         host: REDIS_HOST,
         port: REDIS_PORT,
         tls: REDIS_TLS || undefined,
+        connectTimeout: 4000,
         reconnectStrategy: (retries) => {
-          if (retries > 10) {
+          if (retries > 1) {
             return new Error("Redis max reconnection attempts reached");
           }
-          return Math.min(retries * 200, 3000);
+          return 500;
         },
       },
     });
