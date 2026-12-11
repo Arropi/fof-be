@@ -122,8 +122,8 @@ router.post("/login", loginValidation, login);
  *       Memulai alur Sign in with Google melalui BetterAuth.
  *       - Secara default mengembalikan JSON `{ message, auth_url }` + cookie state BetterAuth agar aman dipanggil via Axios (`withCredentials: true`) tanpa error CORS redirect. Frontend cukup melakukan `window.location.href = data.auth_url`.
  *       - Jika ingin langsung HTTP 302 redirect (mis. via link browser langsung), tambahkan query `?mode=redirect`.
- *       - Query `redirect_url` bisa diarahkan ke halaman frontend mana saja (mis. `http://localhost:3000/`), tidak harus `/auth/callback`.
- *       - Setelah user selesai login di Google, backend memproses callback internal `/auth/callback/google` lalu meneruskan ke `/auth/google/complete` dan redirect ke `redirect_url` dengan parameter `need_password`, `account_linked`, `access_token`, dan `refresh_token`.
+ *       - Query `redirect_url` bisa diarahkan ke halaman frontend mana saja (mis. `http://localhost:3000/akun`), tidak harus `/auth/callback`.
+ *       - Setelah user selesai login di Google, backend memproses callback internal `/auth/callback/google` lalu meneruskan ke `/auth/google/complete`, menyetel httpOnly cookies (`access_token` & `refresh_token`), dan me-redirect ke `redirect_url` tanpa membocorkan token di query URL.
  *     tags: [Authentication]
  *     parameters:
  *       - in: query

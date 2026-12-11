@@ -26,6 +26,13 @@ function extractBearerToken(req: Request): string | null {
   return token.trim();
 }
 
+function extractAccessTokenCookie(req: Request): string | null {
+  const cookieToken = req.cookies?.access_token;
+  if (typeof cookieToken !== "string") return null;
+  const trimmed = cookieToken.trim();
+  return trimmed || null;
+}
+
 export default async function authMiddleware(
   req: AuthenticatedRequest,
   _res: Response,
@@ -45,11 +52,12 @@ export default async function authMiddleware(
       sessionRecord = await findSessionByToken(betterAuthSession.session.token);
     }
 
-    // 2. Fallback to direct Bearer session_token lookup in Turso user_session
+    // 2. Fallback to direct Bearer or httpOnly access_token cookie lookup in Turso user_session
     if (!userId || !sessionRecord) {
-      const bearerToken = extractBearerToken(req);
-      if (bearerToken) {
-        const dbSession = await findSessionByToken(bearerToken);
+      const sessionToken =
+        extractBearerToken(req) ?? extractAccessTokenCookie(req);
+      if (sessionToken) {
+        const dbSession = await findSessionByToken(sessionToken);
         if (dbSession && dbSession.expires_at.getTime() > Date.now()) {
           userId = dbSession.user_id;
           sessionRecord = dbSession;

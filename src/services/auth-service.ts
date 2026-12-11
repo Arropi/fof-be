@@ -272,7 +272,7 @@ const ALLOWED_REDIRECT_ORIGINS = new Set(
     .filter(Boolean),
 );
 
-function validateRedirectUrl(redirectUrl?: string): string | undefined {
+export function validateRedirectUrl(redirectUrl?: string): string | undefined {
   if (!redirectUrl) return undefined;
   try {
     const parsed = new URL(redirectUrl);
