@@ -1,5 +1,6 @@
 import type { OrderStatus } from "../db/schema.js";
 import { findCartByUserId } from "../repositories/cart-repository.js";
+import { findUserById } from "../repositories/user-repository.js";
 import {
   checkoutCartToOrderRecord,
   findAllOrdersForAdmin,
@@ -54,6 +55,19 @@ export async function checkoutFromCartService(
   userId: number,
   input: CheckoutInput,
 ): Promise<OrderFullResponse> {
+  const userRecord = await findUserById(userId);
+  if (
+    !userRecord ||
+    !userRecord.full_name?.trim() ||
+    !userRecord.phone_number?.trim()
+  ) {
+    throw new AppError(
+      "Silakan lengkapi profil Anda (nama lengkap dan nomor WhatsApp) terlebih dahulu sebelum melakukan pemesanan.",
+      400,
+      "PROFILE_INCOMPLETE",
+    );
+  }
+
   const userCartItems = await findCartByUserId(userId);
   if (userCartItems.length === 0) {
     throw new AppError("Your cart is empty", 400, "CART_EMPTY");
